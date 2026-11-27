@@ -6,7 +6,7 @@
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 14,
+  version: 15,
   author: 'LL8194',
   supportUri: 'https://github.com/LL8194/gkd-rules',
   categories: [],
@@ -120,15 +120,21 @@
         {
           key: 1,
           name: '开屏广告-点跳过',
-          desc: '开屏页右下角「跳过 n」倒计时按钮',
-          fastQuery: true,
+          desc: '开屏右上角「跳过」是自绘按钮（无文字无 id），按位置+尺寸匹配',
           matchTime: 20000,
           actionMaximum: 1,
-          resetMatch: 'app',
+          resetMatch: 'activity',
           rules: [
             {
               key: 0,
               matches: '[text*="跳过"][clickable=true][text.length<10]',
+            },
+            {
+              key: 1,
+              matches: '[clickable=true][text=null||text=""][width<260][height<260][left>800][top<460]',
+              anyMatches: [
+                '[vid="video_cov"]',
+              ],
             },
           ],
         },
