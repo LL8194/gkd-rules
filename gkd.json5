@@ -6,7 +6,7 @@
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 23,
+  version: 24,
   author: 'LL8194',
   supportUri: 'https://github.com/LL8194/gkd-rules',
   categories: [],
@@ -143,27 +143,51 @@
         {
           key: 1,
           name: '开屏广告-点跳过',
-          desc: '「跳过」是美数 SDK 自绘 View（id=ms_skipView，无文字，位置随机在四个角），按 id 点击；另一类自定义跳过按尺寸兜底',
+          desc: '菜鸟开屏接了多个广告 SDK，跳过按钮多为自绘 View（无文字），按各 SDK 的 id 点中心',
           matchTime: 20000,
           actionMaximum: 1,
           resetMatch: 'match',
           rules: [
             {
               key: 0,
+              desc: '美数 SDK',
               matches: '[vid="ms_skipView"]',
               action: 'clickCenter',
             },
             {
               key: 1,
-              matches: '[text*="跳过"][text.length<10]',
+              desc: '泛钛 SDK 倒计时容器',
+              matches: '[vid="fanti_ad_count_and_skip_container"]',
               action: 'clickCenter',
             },
             {
               key: 2,
-              matches: '[clickable=true][text=null||text=""][width<260][height<260]',
-              anyMatches: [
-                '[vid="video_cov"]',
-              ],
+              desc: '泛钛 SDK 倒计时容器 ex',
+              matches: '[vid="fanti_ad_count_and_skip_container_ex"]',
+              action: 'clickCenter',
+            },
+            {
+              key: 3,
+              desc: '泛钛 SDK 跳过文字',
+              matches: '[vid="fanti_ad_txt_skip"]',
+              action: 'clickCenter',
+            },
+            {
+              key: 4,
+              desc: '通用 btn_skip',
+              matches: '[vid="btn_skip"]',
+              action: 'clickCenter',
+            },
+            {
+              key: 5,
+              desc: '引导视频跳过',
+              matches: '[vid="guide_video_skip_view"]',
+              action: 'clickCenter',
+            },
+            {
+              key: 6,
+              matches: '[text*="跳过"][text.length<10]',
+              action: 'clickCenter',
             },
           ],
         },
