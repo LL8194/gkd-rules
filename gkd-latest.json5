@@ -6,42 +6,12 @@
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 11,
+  version: 12,
   author: 'LL8194',
   supportUri: 'https://github.com/LL8194/gkd-rules',
   categories: [],
   globalGroups: [],
   apps: [
-    {
-      id: 'com.android.systemui',
-      name: '系统界面',
-      groups: [
-        {
-          key: 0,
-          name: '设备管理员安装提示-自动清除',
-          actionCd: 2000,
-          actionDelay: 250,
-          rules: [
-            {
-              key: 0,
-              matches: '[text*="由您的管理员安装"]',
-              action: 'swipe',
-              swipeArg: {
-                start: {
-                  left: 0,
-                  top: 'height/2',
-                },
-                end: {
-                  right: '-80',
-                  top: 'height/2',
-                },
-                duration: 220,
-              },
-            },
-          ],
-        },
-      ],
-    },
     {
       id: 'com.miui.securitycenter',
       name: '安全中心',
