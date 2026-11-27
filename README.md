@@ -16,6 +16,6 @@ https://raw.githubusercontent.com/LL8194/gkd-rules/main/gkd.json5
 
 开屏统一用 `[text*="跳过"][text.length<10]` 点中心，启动后 20 秒内点一次就停。
 菜鸟的开屏「跳过」是美数 SDK 自绘 View（节点无文字，id=`ms_skipView`，位置随机在四个角），
-按 id 点，另留一条尺寸兜底（宽高 <260 的无文字可点小按钮 + 页面存在 `[vid="video_cov"]`）。
+按 id 点，另留一条尺寸兜底（(宽高 <260 的无文字小节点) + 页面存在 `[vid="video_cov"]`）。
 
 环境：Xiaomi 17 / HyperOS 4.0.6 / GKD 1.13.2。
