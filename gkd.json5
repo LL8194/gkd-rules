@@ -6,7 +6,7 @@
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 22,
+  version: 23,
   author: 'LL8194',
   supportUri: 'https://github.com/LL8194/gkd-rules',
   categories: [],
@@ -150,7 +150,7 @@
           rules: [
             {
               key: 0,
-              matches: '[vid="ms_skipView" || vid="com.cainiao.wireless:id/ms_skipView"]',
+              matches: '[vid="ms_skipView"]',
               action: 'clickCenter',
             },
             {
@@ -160,7 +160,7 @@
             },
             {
               key: 2,
-              matches: '[width<260][height<260][text=null||text=""]',
+              matches: '[clickable=true][text=null||text=""][width<260][height<260]',
               anyMatches: [
                 '[vid="video_cov"]',
               ],
