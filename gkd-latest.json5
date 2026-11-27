@@ -6,7 +6,7 @@
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 19,
+  version: 20,
   author: 'LL8194',
   supportUri: 'https://github.com/LL8194/gkd-rules',
   categories: [],
@@ -146,7 +146,7 @@
           desc: '开屏右上角「跳过」是自绘按钮（无文字无 id），按位置+尺寸匹配',
           matchTime: 20000,
           actionMaximum: 1,
-          resetMatch: 'activity',
+          resetMatch: 'match',
           rules: [
             {
               key: 0,
@@ -223,6 +223,14 @@
           rules: [
             {
               key: 0,
+              desc: '跳过按钮无文字，靠 id 定位', 
+              matches: '[vid="tv_skip"]',
+              anyMatches: [
+                '[vid="img_adContent"]',
+              ],
+            },
+            {
+              key: 1,
               matches: '[text*="跳过"][text.length<10]',
               action: 'clickCenter',
             },
