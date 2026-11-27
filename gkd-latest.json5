@@ -6,7 +6,7 @@
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 17,
+  version: 18,
   author: 'LL8194',
   supportUri: 'https://github.com/LL8194/gkd-rules',
   categories: [],
@@ -120,18 +120,15 @@
         {
           key: 0,
           name: '小程序开屏-跳过',
-          desc: '小程序开屏广告的「跳过」（节点不可点，点中心坐标），页面有「广告」角标才动手',
+          desc: '小程序开屏广告的「跳过」',
           matchTime: 30000,
-          actionMaximum: 1,
+          actionMaximum: 0,
           actionCd: 2000,
           resetMatch: 'match',
           rules: [
             {
               key: 0,
               matches: '[text="跳过"]',
-              anyMatches: [
-                '[text="广告"]',
-              ],
               action: 'clickCenter',
             },
           ],
@@ -187,7 +184,7 @@
       ],
     },
     {
-      id: 'com.suanya.train',
+      id: 'com.yipiao',
       name: '智行火车票',
       groups: [
         {
