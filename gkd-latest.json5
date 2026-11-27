@@ -12,7 +12,7 @@
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 9,
+  version: 10,
   author: 'LL8194',
   supportUri: 'https://github.com/LL8194/gkd-rules',
   categories: [],
@@ -125,6 +125,24 @@
               matches: '[vid="update_ignore"]',
               anyMatches: [
                 '[vid="update_title"]',
+              ],
+            },
+          ],
+        },
+        {
+          key: 1,
+          name: '启动页-进入应用',
+          desc: '首次启动欢迎页，自动点「进入应用」（协议框需已勾选）',
+          fastQuery: true,
+          matchTime: 20000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          rules: [
+            {
+              key: 0,
+              matches: '[text="进入应用"][visibleToUser=true]',
+              anyMatches: [
+                '[text*="已阅读《用户协议》"]',
               ],
             },
           ],
