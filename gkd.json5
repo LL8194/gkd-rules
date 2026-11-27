@@ -1,18 +1,12 @@
-// GKD 订阅 · HyperOS 安装弹窗与通知 + 钉钉 / 微信小程序广告 + 美团
+// GKD 订阅 · HyperOS 安装弹窗与通知 + 钉钉广告 + 影梭
 //
 // 添加方式：GKD → 订阅 → 右下角 + → 粘贴订阅链接
 // 适用：Xiaomi / HyperOS（基于 Xiaomi 17 / HyperOS 4.0.6 / GKD 1.13.2 实机抓节点）
 //
-// 微信小程序（v9 起）：
-//   · 不用 fastQuery（小程序节点事件不稳定）
-//   · action 用 clickCenter（「跳过」是 clickable=false 的 TextView）
-//   · actionMaximum 显式写 1（不用 0，避免被当成“最多 0 次”）
-//   · 组 9「诊断-微信窗口可达性」匹配首页「美团单车」标题，只验证 GKD 能否在该窗口触发
-//
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 10,
+  version: 11,
   author: 'LL8194',
   supportUri: 'https://github.com/LL8194/gkd-rules',
   categories: [],
@@ -144,110 +138,6 @@
               anyMatches: [
                 '[text*="已阅读《用户协议》"]',
               ],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'com.tencent.mm',
-      name: '微信',
-      groups: [
-        {
-          key: 0,
-          name: '小程序开屏-跳过',
-          matchTime: 20000,
-          actionMaximum: 1,
-          actionCd: 300,
-          resetMatch: 'app',
-          rules: [
-            {
-              key: 0,
-              matches: '[text*="跳过"]',
-              action: 'clickCenter',
-            },
-          ],
-        },
-        {
-          key: 1,
-          name: '小程序浮层广告-关闭',
-          matchTime: 30000,
-          actionMaximum: 2,
-          actionCd: 500,
-          resetMatch: 'app',
-          rules: [
-            {
-              key: 0,
-              matches: '[text="\ue003"][left>=1050][left<=1085][top>=385][top<=405][bottom<480]',
-              action: 'clickCenter',
-            },
-          ],
-        },
-        {
-          key: 2,
-          name: '广告角标-点开',
-          actionCd: 1500,
-          matchTime: 20000,
-          actionMaximum: 0,
-          resetMatch: 'activity',
-          rules: [
-            {
-              key: 0,
-              matches: '[text="广告"][width<200][left<300][visibleToUser=true]',
-              anyMatches: [
-                '[text*="全部行程"]',
-                '[text="去骑车"]',
-                '[text*="骑行"]',
-              ],
-            },
-          ],
-        },
-        {
-          key: 3,
-          name: '广告菜单-关闭广告',
-          matchTime: 8000,
-          actionMaximum: 0,
-          resetMatch: 'activity',
-          rules: [
-            {
-              key: 0,
-              matches: '[text*="关闭广告"]',
-            },
-          ],
-        },
-        {
-          key: 9,
-          name: '诊断-微信窗口可达性',
-          matchTime: 20000,
-          actionMaximum: 3,
-          actionCd: 3000,
-          resetMatch: 'app',
-          rules: [
-            {
-              key: 0,
-              matches: '[text*="美团单车"]',
-              action: 'clickCenter',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'com.sankuai.meituan',
-      name: '美团',
-      groups: [
-        {
-          key: 0,
-          name: '小程序开屏-跳过',
-          matchTime: 20000,
-          actionMaximum: 1,
-          actionCd: 300,
-          resetMatch: 'app',
-          rules: [
-            {
-              key: 0,
-              matches: '[text*="跳过"]',
-              action: 'clickCenter',
             },
           ],
         },
