@@ -6,7 +6,7 @@
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 24,
+  version: 25,
   author: 'LL8194',
   supportUri: 'https://github.com/LL8194/gkd-rules',
   categories: [],
@@ -19,6 +19,7 @@
         {
           key: 0,
           name: 'USB安装提示-自动继续安装',
+          activityIds: ['com.miui.permcenter.install.AdbInstallActivity'],
           actionCd: 2000,
           actionDelay: 200,
           matchTime: 8000,
@@ -49,7 +50,7 @@
           rules: [
             {
               key: 0,
-              matches: '[text*="跳过"][text.length<10]',
+              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
               action: 'clickCenter',
             },
           ],
@@ -121,15 +122,21 @@
         {
           key: 0,
           name: '小程序开屏-跳过',
-          desc: '小程序开屏广告的「跳过」',
-          matchTime: 30000,
-          actionMaximum: 0,
+          desc: '小程序开屏广告的「跳过」是真实文字节点，需限定 AppBrand 容器页 + 800ms 等 WebView 渲染',
+          activityIds: [
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI',
+            'com.tencent.mm.plugin.appbrand.launching.AppBrandLaunchProxyUI',
+            'com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI',
+          ],
+          matchTime: 15000,
+          actionDelay: 800,
+          actionMaximum: 1,
           actionCd: 2000,
           resetMatch: 'match',
           rules: [
             {
               key: 0,
-              matches: '[text="跳过"]',
+              matches: '[text="跳过" || text="跳過"][visibleToUser=true]',
               action: 'clickCenter',
             },
           ],
@@ -186,7 +193,7 @@
             },
             {
               key: 6,
-              matches: '[text*="跳过"][text.length<10]',
+              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
               action: 'clickCenter',
             },
           ],
@@ -208,7 +215,7 @@
           rules: [
             {
               key: 0,
-              matches: '[text*="跳过"][text.length<10]',
+              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
               action: 'clickCenter',
             },
           ],
@@ -230,7 +237,7 @@
           rules: [
             {
               key: 0,
-              matches: '[text*="跳过"][text.length<10]',
+              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
               action: 'clickCenter',
             },
           ],
@@ -252,7 +259,7 @@
           rules: [
             {
               key: 0,
-              desc: '跳过按钮无文字，靠 id 定位', 
+              desc: '跳过按钮无文字，靠 id 定位',
               matches: '[vid="tv_skip"]',
               anyMatches: [
                 '[vid="img_adContent"]',
@@ -260,7 +267,12 @@
             },
             {
               key: 1,
-              matches: '[text*="跳过"][text.length<10]',
+              desc: '另一版开屏承载页的跳过 id',
+              matches: '[vid="tv_main_splash_skip"]',
+            },
+            {
+              key: 2,
+              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
               action: 'clickCenter',
             },
           ],
@@ -274,7 +286,7 @@
         {
           key: 1,
           name: '开屏广告-点跳过',
-          desc: '开屏页右下角「跳过 n」倒计时按钮',
+          desc: '文字兜底 + 美数 SDK 自绘「跳过」按 id 点',
           fastQuery: true,
           matchTime: 20000,
           actionMaximum: 1,
@@ -282,7 +294,13 @@
           rules: [
             {
               key: 0,
-              matches: '[text*="跳过"][text.length<10]',
+              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
+              action: 'clickCenter',
+            },
+            {
+              key: 1,
+              desc: '美数 SDK 自绘跳过（无文字，位置随机）',
+              matches: '[vid="ms_skipView"]',
               action: 'clickCenter',
             },
           ],
@@ -304,7 +322,29 @@
           rules: [
             {
               key: 0,
-              matches: '[text*="跳过"][text.length<10]',
+              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
+              action: 'clickCenter',
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 'com.autonavi.minimap',
+      name: '高德地图',
+      groups: [
+        {
+          key: 1,
+          name: '开屏广告-点跳过',
+          desc: '开屏页倒计时「跳过」按钮',
+          matchTime: 10000,
+          actionMaximum: 1,
+          resetMatch: 'app',
+          order: -10,
+          rules: [
+            {
+              key: 0,
+              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
               action: 'clickCenter',
             },
           ],
