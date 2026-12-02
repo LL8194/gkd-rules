@@ -6,7 +6,7 @@
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 25,
+  version: 26,
   author: 'LL8194',
   supportUri: 'https://github.com/LL8194/gkd-rules',
   categories: [],
@@ -144,63 +144,6 @@
       ],
     },
     {
-      id: 'com.cainiao.wireless',
-      name: '菜鸟',
-      groups: [
-        {
-          key: 1,
-          name: '开屏广告-点跳过',
-          desc: '菜鸟开屏接了多个广告 SDK，跳过按钮多为自绘 View（无文字），按各 SDK 的 id 点中心',
-          matchTime: 20000,
-          actionMaximum: 1,
-          resetMatch: 'match',
-          rules: [
-            {
-              key: 0,
-              desc: '美数 SDK',
-              matches: '[vid="ms_skipView"]',
-              action: 'clickCenter',
-            },
-            {
-              key: 1,
-              desc: '泛钛 SDK 倒计时容器',
-              matches: '[vid="fanti_ad_count_and_skip_container"]',
-              action: 'clickCenter',
-            },
-            {
-              key: 2,
-              desc: '泛钛 SDK 倒计时容器 ex',
-              matches: '[vid="fanti_ad_count_and_skip_container_ex"]',
-              action: 'clickCenter',
-            },
-            {
-              key: 3,
-              desc: '泛钛 SDK 跳过文字',
-              matches: '[vid="fanti_ad_txt_skip"]',
-              action: 'clickCenter',
-            },
-            {
-              key: 4,
-              desc: '通用 btn_skip',
-              matches: '[vid="btn_skip"]',
-              action: 'clickCenter',
-            },
-            {
-              key: 5,
-              desc: '引导视频跳过',
-              matches: '[vid="guide_video_skip_view"]',
-              action: 'clickCenter',
-            },
-            {
-              key: 6,
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              action: 'clickCenter',
-            },
-          ],
-        },
-      ],
-    },
-    {
       id: 'ctrip.android.view',
       name: '携程旅行',
       groups: [
@@ -237,41 +180,6 @@
           rules: [
             {
               key: 0,
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              action: 'clickCenter',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'com.MobileTicket',
-      name: '铁路12306',
-      groups: [
-        {
-          key: 1,
-          name: '开屏广告-点跳过',
-          desc: '开屏页右下角「跳过 n」倒计时按钮',
-          fastQuery: true,
-          matchTime: 20000,
-          actionMaximum: 1,
-          resetMatch: 'activity',
-          rules: [
-            {
-              key: 0,
-              desc: '跳过按钮无文字，靠 id 定位',
-              matches: '[vid="tv_skip"]',
-              anyMatches: [
-                '[vid="img_adContent"]',
-              ],
-            },
-            {
-              key: 1,
-              desc: '另一版开屏承载页的跳过 id',
-              matches: '[vid="tv_main_splash_skip"]',
-            },
-            {
-              key: 2,
               matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
               action: 'clickCenter',
             },
