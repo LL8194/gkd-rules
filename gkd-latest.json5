@@ -6,7 +6,7 @@
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 26,
+  version: 27,
   author: 'LL8194',
   supportUri: 'https://github.com/LL8194/gkd-rules',
   categories: [],
@@ -110,34 +110,6 @@
               anyMatches: [
                 '[text*="已阅读《用户协议》"]',
               ],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'com.tencent.mm',
-      name: '微信',
-      groups: [
-        {
-          key: 0,
-          name: '小程序开屏-跳过',
-          desc: '小程序开屏广告的「跳过」是真实文字节点，需限定 AppBrand 容器页 + 800ms 等 WebView 渲染',
-          activityIds: [
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandUI',
-            'com.tencent.mm.plugin.appbrand.launching.AppBrandLaunchProxyUI',
-            'com.tencent.mm.plugin.appbrand.ui.AppBrandPluginUI',
-          ],
-          matchTime: 15000,
-          actionDelay: 800,
-          actionMaximum: 1,
-          actionCd: 2000,
-          resetMatch: 'match',
-          rules: [
-            {
-              key: 0,
-              matches: '[text="跳过" || text="跳過"][visibleToUser=true]',
-              action: 'clickCenter',
             },
           ],
         },
