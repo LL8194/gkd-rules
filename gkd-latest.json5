@@ -6,7 +6,9 @@
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 29,
+  version: 30,
+  updateUrl: 'https://raw.githubusercontent.com/LL8194/gkd-rules/main/gkd.json5',
+  checkUpdateUrl: 'https://raw.githubusercontent.com/LL8194/gkd-rules/main/gkd.json5',
   author: 'LL8194',
   supportUri: 'https://github.com/LL8194/gkd-rules',
   categories: [],
