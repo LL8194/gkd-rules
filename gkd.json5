@@ -6,7 +6,7 @@
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 27,
+  version: 28,
   author: 'LL8194',
   supportUri: 'https://github.com/LL8194/gkd-rules',
   categories: [],
@@ -231,5 +231,27 @@
         },
       ],
     },
-  ],
+    {
+      id: 'com.tencent.mm',
+      name: '微信',
+      groups: [
+        {
+          key: 0,
+          name: '小游戏-自动退出',
+          desc: '检测到小游戏画布后点胶囊关闭退回微信，普通小程序不触发',
+          activityIds: ['com.tencent.mm.plugin.appbrand.ui.AppBrandUI*'],
+          matchTime: 20000,
+          actionDelay: 300,
+          actionCd: 1500,
+          resetMatch: 'activity',
+          rules: [
+            {
+              key: 0,
+              name: '画布存在-点胶囊关闭',
+              matches: '([desc="ScreenCanvasMagicBrushView"][visibleToUser=true]) && ([vid="gn"][desc="关闭"][clickable=true])',
+            },
+          ],
+        },
+      ],
+    },  ],
 }
