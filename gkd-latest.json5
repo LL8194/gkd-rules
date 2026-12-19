@@ -7,7 +7,7 @@
 {
   id: 20261116,
   name: 'HyperOS 安装弹窗与通知',
-  version: 32,
+  version: 33,
   updateUrl: 'https://raw.githubusercontent.com/LL8194/gkd-rules/main/gkd.json5',
   checkUpdateUrl: 'https://raw.githubusercontent.com/LL8194/gkd-rules/main/gkd.json5',
   author: 'LL8194',
@@ -63,23 +63,6 @@
               key: 0,
               matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
               action: 'clickCenter',
-            },
-          ],
-        },
-        {
-          key: 1,
-          name: '首页横幅广告-关闭',
-          fastQuery: true,
-          matchTime: 15000,
-          actionMaximum: 1,
-          resetMatch: 'activity',
-          rules: [
-            {
-              key: 0,
-              matches: '[vid="layout_close"]',
-              anyMatches: [
-                '[vid="chatting_card_view"]',
-              ],
             },
           ],
         },
@@ -248,25 +231,6 @@
       groups: [
         {
           key: 0,
-          name: '小游戏-自动退出',
-          desc: '检测到小游戏画布后点胶囊关闭退回微信，普通小程序不触发',
-          matchTime: 20000,
-          matchDelay: 200,
-          forcedTime: 5000,
-          matchRoot: true,
-          actionDelay: 300,
-          actionCd: 1500,
-          resetMatch: 'activity',
-          rules: [
-            {
-              key: 0,
-              name: '画布存在-点胶囊关闭',
-              matches: '([desc="ScreenCanvasMagicBrushView"][visibleToUser=true]) && ([vid="gn"][desc="关闭"][clickable=true])',
-            },
-          ],
-        },
-        {
-          key: 1,
           name: '开屏广告-微信小程序',
           fastQuery: true,
           matchTime: 10000,
