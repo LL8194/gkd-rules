@@ -1,709 +1,888 @@
-// GKD 订阅 · 自用（HyperOS）
-//
-// 添加方式：GKD → 订阅 → 右下角 + → 粘贴订阅链接
-// 适用：Xiaomi / HyperOS（基于 Xiaomi 17 / HyperOS 4.0.6 / GKD 1.13.2 实机抓节点）
-// 说明见 README.md
-//
 {
-  id: 20261116,
-  name: 'HyperOS 安装弹窗与通知',
-  version: 33,
-  updateUrl: 'https://raw.githubusercontent.com/LL8194/gkd-rules/main/gkd.json5',
-  checkUpdateUrl: 'https://raw.githubusercontent.com/LL8194/gkd-rules/main/gkd.json5',
-  author: 'LL8194',
-  supportUri: 'https://github.com/LL8194/gkd-rules',
-  categories: [
+  "id": 20261116,
+  "name": "HyperOS 安装弹窗与通知",
+  "version": 34,
+  "updateUrl": "https://raw.githubusercontent.com/LL8194/gkd-rules/main/gkd.json5",
+  "checkUpdateUrl": "https://raw.githubusercontent.com/LL8194/gkd-rules/main/gkd.json5",
+  "author": "LL8194",
+  "supportUri": "https://github.com/LL8194/gkd-rules",
+  "categories": [
     {
-      key: 0,
-      name: '开屏广告',
-      enable: true,
-    },
+      "key": 0,
+      "name": "开屏广告",
+      "enable": true
+    }
   ],
-  globalGroups: [],
-  apps: [
+  "globalGroups": [],
+  "apps": [
     {
-      id: 'com.miui.securitycenter',
-      name: '安全中心',
-      groups: [
+      "id": "com.miui.securitycenter",
+      "name": "安全中心",
+      "groups": [
         {
-          key: 0,
-          name: 'USB安装提示-自动继续安装',
-          activityIds: [
-            'com.miui.permcenter.install.AdbInstallActivity',
+          "key": 0,
+          "name": "USB安装提示-自动继续安装",
+          "activityIds": [
+            "com.miui.permcenter.install.AdbInstallActivity"
           ],
-          actionCd: 2000,
-          actionDelay: 200,
-          matchTime: 8000,
-          resetMatch: 'activity',
-          rules: [
+          "actionCd": 2000,
+          "actionDelay": 200,
+          "matchTime": 8000,
+          "resetMatch": "activity",
+          "rules": [
             {
-              key: 0,
-              matches: '[text="继续安装"]',
-              anyMatches: [
-                '[text*="正在通过USB安装此应用"]',
+              "key": 0,
+              "matches": "[text=\"继续安装\"]",
+              "anyMatches": [
+                "[text*=\"正在通过USB安装此应用\"]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.alibaba.android.rimet",
+      "name": "钉钉",
+      "groups": [
+        {
+          "key": 0,
+          "name": "开屏广告",
+          "fastQuery": true,
+          "matchTime": 20000,
+          "actionMaximum": 1,
+          "resetMatch": "activity",
+          "rules": [
+            {
+              "key": 0,
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "action": "clickCenter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.zcshou.gogogo",
+      "name": "影梭",
+      "groups": [
+        {
+          "key": 0,
+          "name": "更新弹窗-忽略一次",
+          "fastQuery": true,
+          "matchTime": 20000,
+          "actionMaximum": 1,
+          "resetMatch": "activity",
+          "rules": [
+            {
+              "key": 0,
+              "matches": "[vid=\"update_ignore\"]",
+              "anyMatches": [
+                "[vid=\"update_title\"]"
+              ]
+            }
+          ]
+        },
+        {
+          "key": 1,
+          "name": "启动页-进入应用",
+          "desc": "首次启动欢迎页，自动点「进入应用」（协议框需已勾选）",
+          "fastQuery": true,
+          "matchTime": 20000,
+          "actionMaximum": 1,
+          "resetMatch": "activity",
+          "rules": [
+            {
+              "key": 0,
+              "matches": "[text=\"进入应用\"][visibleToUser=true]",
+              "anyMatches": [
+                "[text*=\"已阅读《用户协议》\"]"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ctrip.android.view",
+      "name": "携程旅行",
+      "groups": [
+        {
+          "key": 0,
+          "name": "开屏广告-点跳过",
+          "desc": "开屏页右下角「跳过 n」倒计时按钮",
+          "fastQuery": true,
+          "matchTime": 20000,
+          "actionMaximum": 1,
+          "resetMatch": "activity",
+          "rules": [
+            {
+              "key": 0,
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "action": "clickCenter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.king.skg",
+      "name": "SKG健康",
+      "groups": [
+        {
+          "key": 0,
+          "name": "开屏广告-点跳过",
+          "desc": "开屏页右下角「跳过 n」倒计时按钮",
+          "fastQuery": true,
+          "matchTime": 20000,
+          "actionMaximum": 1,
+          "resetMatch": "activity",
+          "rules": [
+            {
+              "key": 0,
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "action": "clickCenter"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.tencent.mobileqq",
+      "name": "QQ",
+      "groups": [
+        {
+          "key": 1,
+          "name": "开屏广告",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "scopeKeys": [
+            13
+          ],
+          "actionMaximumKey": 0,
+          "resetMatch": "app",
+          "priorityTime": 10000,
+          "rules": [
+            {
+              "excludeActivityIds": [
+                ".activity.ChatActivity",
+                ".search.activity.UniteSearchActivity"
               ],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'com.alibaba.android.rimet',
-      name: '钉钉',
-      groups: [
-        {
-          key: 0,
-          name: '开屏广告',
-          fastQuery: true,
-          matchTime: 20000,
-          actionMaximum: 1,
-          resetMatch: 'activity',
-          rules: [
-            {
-              key: 0,
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              action: 'clickCenter',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'com.zcshou.gogogo',
-      name: '影梭',
-      groups: [
-        {
-          key: 0,
-          name: '更新弹窗-忽略一次',
-          fastQuery: true,
-          matchTime: 20000,
-          actionMaximum: 1,
-          resetMatch: 'activity',
-          rules: [
-            {
-              key: 0,
-              matches: '[vid="update_ignore"]',
-              anyMatches: [
-                '[vid="update_title"]',
+              "excludeMatches": "[vid=\"root\"]",
+              "matches": "TextView[text^=\"跳过\"][text.length<=10][!(vid=\"title\")]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/13093155",
+                "https://i.gkd.li/i/13207731"
               ],
-            },
+              "excludeSnapshotUrls": [
+                "https://i.gkd.li/i/13217807",
+                "https://i.gkd.li/i/13856647",
+                "https://i.gkd.li/i/13868177",
+                "https://i.gkd.li/i/14341023",
+                "https://i.gkd.li/i/15334565"
+              ]
+            }
           ],
+          "order": -10
         },
         {
-          key: 1,
-          name: '启动页-进入应用',
-          desc: '首次启动欢迎页，自动点「进入应用」（协议框需已勾选）',
-          fastQuery: true,
-          matchTime: 20000,
-          actionMaximum: 1,
-          resetMatch: 'activity',
-          rules: [
+          "key": 2,
+          "name": "开屏广告-QQ小程序开屏广告",
+          "desc": "点击右下角跳过",
+          "fastQuery": true,
+          "actionMaximum": 1,
+          "priorityTime": 10000,
+          "rules": [
             {
-              key: 0,
-              matches: '[text="进入应用"][visibleToUser=true]',
-              anyMatches: [
-                '[text*="已阅读《用户协议》"]',
+              "key": 0,
+              "activityIds": [
+                ".mini.appbrand.ui.AppBrandUI",
+                ".activity.miniaio.MiniChatActivity"
               ],
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'ctrip.android.view',
-      name: '携程旅行',
-      groups: [
-        {
-          key: 0,
-          name: '开屏广告-点跳过',
-          desc: '开屏页右下角「跳过 n」倒计时按钮',
-          fastQuery: true,
-          matchTime: 20000,
-          actionMaximum: 1,
-          resetMatch: 'activity',
-          rules: [
-            {
-              key: 0,
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              action: 'clickCenter',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'com.yipiao',
-      name: '智行火车票',
-      groups: [
-        {
-          key: 0,
-          name: '开屏广告-点跳过',
-          desc: '开屏页右下角「跳过 n」倒计时按钮',
-          fastQuery: true,
-          matchTime: 20000,
-          actionMaximum: 1,
-          resetMatch: 'activity',
-          rules: [
-            {
-              key: 0,
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              action: 'clickCenter',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'com.baidu.BaiduMap',
-      name: '百度地图',
-      groups: [
-        {
-          key: 0,
-          name: '开屏广告-点跳过',
-          desc: '文字兜底 + 美数 SDK 自绘「跳过」按 id 点',
-          fastQuery: true,
-          matchTime: 20000,
-          actionMaximum: 1,
-          resetMatch: 'activity',
-          rules: [
-            {
-              key: 0,
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              action: 'clickCenter',
-            },
-            {
-              key: 1,
-              desc: '美数 SDK 自绘跳过（无文字，位置随机）',
-              matches: '[vid="ms_skipView"]',
-              action: 'clickCenter',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'com.king.skg',
-      name: 'SKG健康',
-      groups: [
-        {
-          key: 0,
-          name: '开屏广告-点跳过',
-          desc: '开屏页右下角「跳过 n」倒计时按钮',
-          fastQuery: true,
-          matchTime: 20000,
-          actionMaximum: 1,
-          resetMatch: 'activity',
-          rules: [
-            {
-              key: 0,
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              action: 'clickCenter',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'com.autonavi.minimap',
-      name: '高德地图',
-      groups: [
-        {
-          key: 0,
-          name: '开屏广告-点跳过',
-          desc: '开屏页倒计时「跳过」按钮',
-          matchTime: 10000,
-          actionMaximum: 1,
-          resetMatch: 'app',
-          order: -10,
-          rules: [
-            {
-              key: 0,
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              action: 'clickCenter',
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 'com.tencent.mm',
-      name: '微信',
-      groups: [
-        {
-          key: 0,
-          name: '开屏广告-微信小程序',
-          fastQuery: true,
-          matchTime: 10000,
-          forcedTime: 10000,
-          priorityTime: 10000,
-          activityIds: [
-            '.plugin.appbrand.ui.AppBrandUI',
-            '.plugin.appbrand.launching.AppBrandLaunchProxyUI',
-            '.plugin.appbrand.ui.AppBrandPluginUI',
-          ],
-          rules: [
-            {
-              key: 0,
-              actionDelay: 800,
-              matches: [
-                '[text="广告" || text="廣告"][visibleToUser=true]',
-                '[text="跳过" || text="跳過"][visibleToUser=true]',
+              "matches": [
+                "[text=\"广告\"][visibleToUser=true]",
+                "[text=\"跳过\"][visibleToUser=true]"
               ],
-              snapshotUrls: [
-                'https://i.gkd.li/i/12785183',
-                'https://i.gkd.li/i/13306883',
-                'https://i.gkd.li/i/13407275',
-                'https://i.gkd.li/i/15108441',
-                'https://i.gkd.li/i/32969391',
-              ],
-            },
-            {
-              key: 1,
-              matchRoot: true,
-              actionCd: 500,
-              matches: '@TextView[text*="跳过"][text.length<10][height<150] <<(25-n) FrameLayout[childCount=2] <(1,2) * < [id="android:id/content"]',
-              snapshotUrls: [
-                'https://i.gkd.li/i/26677309',
-                'https://i.gkd.li/i/26747393',
-              ],
-            },
+              "snapshotUrls": [
+                "https://i.gkd.li/i/12877215",
+                "https://i.gkd.li/i/12919195",
+                "https://i.gkd.li/i/15130235"
+              ]
+            }
           ],
-          order: -10,
-        },
-      ],
+          "order": -10
+        }
+      ]
     },
     {
-      id: 'tv.danmaku.bili',
-      name: '哔哩哔哩',
-      groups: [
+      "id": "com.baidu.BaiduMap",
+      "name": "百度地图",
+      "groups": [
         {
-          key: 0,
-          name: '开屏广告',
-          matchRoot: true,
-          fastQuery: true,
-          actionMaximum: 2,
-          resetMatch: 'app',
-          priorityTime: 10000,
-          rules: [
+          "key": 1,
+          "name": "开屏广告-点跳过",
+          "desc": "文字兜底 + 美数 SDK 自绘「跳过」按 id 点",
+          "fastQuery": true,
+          "matchTime": 20000,
+          "actionMaximum": 1,
+          "resetMatch": "activity",
+          "rules": [
             {
-              actionCd: 500,
-              matches: '[vid="count_down" || vid="skip"][visibleToUser=true]',
-              snapshotUrls: [
-                'https://i.gkd.li/i/16187624',
-                'https://i.gkd.li/i/16484445',
+              "key": 0,
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "action": "clickCenter"
+            },
+            {
+              "key": 1,
+              "desc": "美数 SDK 自绘跳过（无文字，位置随机）",
+              "matches": "[vid=\"ms_skipView\"]",
+              "action": "clickCenter"
+            }
+          ]
+        },
+        {
+          "key": 2,
+          "name": "开屏广告",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "actionMaximumKey": 0,
+          "priorityTime": 10000,
+          "rules": [
+            {
+              "key": 0,
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/f03b3648-757a-48e3-bd3b-098f8293edbf",
+              "snapshotUrls": "https://i.gkd.li/i/16556555"
+            },
+            {
+              "key": 1,
+              "matches": "[vid=\"ms_skipView\"][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/cd89ffb7-6cd3-4978-b3d6-ef5ece2769d0",
+              "snapshotUrls": "https://i.gkd.li/i/23742641"
+            }
+          ],
+          "order": -10
+        }
+      ]
+    },
+    {
+      "id": "com.baidu.tieba",
+      "name": "百度贴吧",
+      "groups": [
+        {
+          "key": 1,
+          "name": "开屏广告",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "actionMaximumKey": 0,
+          "priorityTime": 10000,
+          "rules": [
+            {
+              "key": 0,
+              "fastQuery": true,
+              "matches": "TextView[text^=\"跳过\"][text.length<=10]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/12775906",
+                "https://i.gkd.li/i/12566191",
+                "https://i.gkd.li/i/12870916",
+                "https://i.gkd.li/i/13233500"
+              ]
+            },
+            {
+              "key": 1,
+              "fastQuery": true,
+              "anyMatches": [
+                "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200&&height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0] <n FrameLayout[childCount>2][text=null][desc=null] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\"][visibleToUser=true]",
+                "FrameLayout > FrameLayout[childCount>2][text=null][desc=null] > @View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200&&height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0][visibleToUser=true]"
               ],
+              "snapshotUrls": "https://i.gkd.li/i/13322227"
             },
+            {
+              "key": 2,
+              "matches": "TextView[text=\"广告\"] - @LinearLayout[clickable=true] > [text=\"关闭\"]",
+              "snapshotUrls": "https://i.gkd.li/i/13168386"
+            }
           ],
-          order: -10,
-        },
-      ],
+          "order": -10
+        }
+      ]
     },
     {
-      id: 'com.ss.android.ugc.aweme',
-      name: '抖音',
-      groups: [
+      "id": "tv.danmaku.bili",
+      "name": "哔哩哔哩",
+      "groups": [
         {
-          key: 0,
-          name: '开屏广告',
-          matchTime: 10000,
-          actionMaximum: 1,
-          resetMatch: 'app',
-          priorityTime: 10000,
-          rules: [
+          "key": 1,
+          "name": "开屏广告",
+          "matchRoot": true,
+          "fastQuery": true,
+          "actionMaximum": 2,
+          "resetMatch": "app",
+          "priorityTime": 10000,
+          "rules": [
             {
-              fastQuery: true,
-              excludeActivityIds: '.search.activity.SearchResultActivity',
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              exampleUrls: 'https://e.gkd.li/202942ce-259c-4b9d-b3b3-06afbac8145f',
-              snapshotUrls: 'https://i.gkd.li/i/13216121',
-              excludeSnapshotUrls: 'https://i.gkd.li/i/17811608',
-            },
+              "actionCd": 500,
+              "matches": "[vid=\"count_down\" || vid=\"skip\"][visibleToUser=true]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/16187624",
+                "https://i.gkd.li/i/16484445"
+              ]
+            }
           ],
-          order: -10,
-        },
-      ],
+          "order": -10
+        }
+      ]
     },
     {
-      id: 'com.tmri.app.main',
-      name: '交管12123',
-      groups: [
+      "id": "com.ss.android.ugc.aweme",
+      "name": "抖音",
+      "groups": [
         {
-          key: 0,
-          name: '开屏广告',
-          matchTime: 10000,
-          actionMaximum: 1,
-          resetMatch: 'app',
-          priorityTime: 10000,
-          rules: [
+          "key": 1,
+          "name": "开屏广告",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "priorityTime": 10000,
+          "rules": [
             {
-              fastQuery: true,
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              exampleUrls: 'https://e.gkd.li/6bbf28ed-9e78-4006-9225-49c07954ee45',
-              snapshotUrls: 'https://i.gkd.li/i/25207240',
-            },
+              "fastQuery": true,
+              "excludeActivityIds": ".search.activity.SearchResultActivity",
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/202942ce-259c-4b9d-b3b3-06afbac8145f",
+              "snapshotUrls": "https://i.gkd.li/i/13216121",
+              "excludeSnapshotUrls": "https://i.gkd.li/i/17811608"
+            }
           ],
-          order: -10,
-        },
-      ],
+          "order": -10
+        }
+      ]
     },
     {
-      id: 'com.jingdong.app.mall',
-      name: '京东',
-      groups: [
+      "id": "com.autonavi.minimap",
+      "name": "高德地图",
+      "groups": [
         {
-          key: 0,
-          name: '开屏广告',
-          matchTime: 10000,
-          actionMaximum: 1,
-          resetMatch: 'app',
-          actionMaximumKey: 0,
-          priorityTime: 10000,
-          rules: [
+          "key": 1,
+          "name": "开屏广告-点跳过",
+          "desc": "开屏页倒计时「跳过」按钮",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "order": -10,
+          "rules": [
             {
-              key: 0,
-              fastQuery: true,
-              excludeActivityIds: 'com.jd.lib.search.view.Activity.SearchActivity',
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              snapshotUrls: 'https://i.gkd.li/i/16323111',
-              excludeSnapshotUrls: 'https://i.gkd.li/i/16323115',
-            },
-            {
-              key: 1,
-              excludeActivityIds: 'com.jd.lib.search.view.Activity.SearchActivity',
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              snapshotUrls: 'https://i.gkd.li/i/17602356',
-              excludeSnapshotUrls: 'https://i.gkd.li/i/16323115',
-            },
-          ],
-          order: -10,
+              "key": 0,
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "action": "clickCenter"
+            }
+          ]
         },
-      ],
+        {
+          "key": 2,
+          "name": "开屏广告",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "priorityTime": 10000,
+          "rules": [
+            {
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/983cc392-1b01-4172-bc1d-2df001baeb3d",
+              "snapshotUrls": "https://i.gkd.li/i/16490985"
+            }
+          ],
+          "order": -10
+        }
+      ]
     },
     {
-      id: 'com.sankuai.meituan',
-      name: '美团',
-      groups: [
+      "id": "com.tmri.app.main",
+      "name": "交管12123",
+      "groups": [
         {
-          key: 0,
-          name: '开屏广告',
-          fastQuery: true,
-          matchTime: 10000,
-          actionMaximum: 1,
-          resetMatch: 'app',
-          rules: [
+          "key": 1,
+          "name": "开屏广告",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "priorityTime": 10000,
+          "rules": [
             {
-              key: 0,
-              matches: 'TextView[text*="跳过"][text.length<8][clickable=true]',
-              snapshotUrls: 'https://i.gkd.li/i/28997249',
-              excludeSnapshotUrls: 'https://i.gkd.li/i/17827264',
-            },
+              "fastQuery": true,
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/6bbf28ed-9e78-4006-9225-49c07954ee45",
+              "snapshotUrls": "https://i.gkd.li/i/25207240"
+            }
           ],
-          order: -10,
-        },
-      ],
+          "order": -10
+        }
+      ]
     },
     {
-      id: 'com.xunmeng.pinduoduo',
-      name: '拼多多',
-      groups: [
+      "id": "com.jingdong.app.mall",
+      "name": "京东",
+      "groups": [
         {
-          key: 0,
-          name: '开屏广告',
-          matchTime: 10000,
-          actionMaximum: 1,
-          resetMatch: 'app',
-          priorityTime: 10000,
-          rules: [
+          "key": 1,
+          "name": "开屏广告",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "actionMaximumKey": 0,
+          "priorityTime": 10000,
+          "rules": [
             {
-              fastQuery: true,
-              excludeActivityIds: '.activity.NewPageActivity',
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              snapshotUrls: 'https://i.gkd.li/i/25691473',
-              excludeSnapshotUrls: 'https://i.gkd.li/i/25691480',
+              "key": 0,
+              "fastQuery": true,
+              "excludeActivityIds": "com.jd.lib.search.view.Activity.SearchActivity",
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "snapshotUrls": "https://i.gkd.li/i/16323111",
+              "excludeSnapshotUrls": "https://i.gkd.li/i/16323115"
             },
+            {
+              "key": 1,
+              "excludeActivityIds": "com.jd.lib.search.view.Activity.SearchActivity",
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "snapshotUrls": "https://i.gkd.li/i/17602356",
+              "excludeSnapshotUrls": "https://i.gkd.li/i/16323115"
+            }
           ],
-          order: -10,
-        },
-      ],
+          "order": -10
+        }
+      ]
     },
     {
-      id: 'com.taobao.taobao',
-      name: '淘宝',
-      groups: [
+      "id": "com.coolapk.market",
+      "name": "酷安",
+      "groups": [
         {
-          key: 0,
-          name: '开屏广告',
-          fastQuery: true,
-          matchTime: 10000,
-          actionMaximum: 1,
-          resetMatch: 'app',
-          priorityTime: 10000,
-          rules: [
+          "key": 1,
+          "name": "开屏广告",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "resetMatch": "app",
+          "priorityTime": 10000,
+          "excludeActivityIds": [
+            ".view.feed.",
+            ".view.node.DynamicNodePageActivity"
+          ],
+          "rules": [
             {
-              matches: '@[vid*="close"] > [text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
-              snapshotUrls: [
-                'https://i.gkd.li/i/17576743',
-                'https://i.gkd.li/i/17578451',
+              "key": 0,
+              "actionMaximum": 1,
+              "matches": "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200&&height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0] <n FrameLayout[childCount>2][text=null][desc=null] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text*=\"Shake\"]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/13247610",
+                "https://i.gkd.li/i/13264779",
+                "https://i.gkd.li/i/13826359",
+                "https://i.gkd.li/i/13827095",
+                "https://i.gkd.li/i/32639518"
+              ]
+            },
+            {
+              "key": 1,
+              "actionMaximum": 1,
+              "matches": "TextView - @View[clickable=true][width<200] <(2,3) FrameLayout <2 FrameLayout < FrameLayout < [vid=\"ad_container\"]",
+              "snapshotUrls": "https://i.gkd.li/i/30529874"
+            },
+            {
+              "key": 2,
+              "actionCd": 300,
+              "actionMaximum": 5,
+              "excludeMatches": "[text*=\"搜索\"]",
+              "matches": "[text*=\"跳过\" || text*=\"Skip\"][!(vid=\"text_view\" || vid=\"title_view\")][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/12917990",
+                "https://i.gkd.li/i/13211392",
+                "https://i.gkd.li/i/23097140",
+                "https://i.gkd.li/i/25498455",
+                "https://i.gkd.li/i/26328668"
               ],
+              "excludeSnapshotUrls": [
+                "https://i.gkd.li/i/13247733",
+                "https://i.gkd.li/i/13296816",
+                "https://i.gkd.li/i/18245546",
+                "https://i.gkd.li/i/33674023"
+              ]
             },
+            {
+              "key": 3,
+              "actionMaximum": 1,
+              "actionMaximumKey": 0,
+              "matches": "@ImageView[childCount=0] < ViewGroup < ViewGroup +(2,3) ViewGroup >2 [text=\"广告\"][visibleToUser=true]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/27078867",
+                "https://i.gkd.li/i/27380329"
+              ]
+            }
           ],
-          order: -10,
-        },
-      ],
+          "order": -10
+        }
+      ]
     },
     {
-      id: 'com.MobileTicket',
-      name: '铁路12306',
-      groups: [
+      "id": "com.sankuai.meituan",
+      "name": "美团",
+      "groups": [
         {
-          key: 0,
-          name: '开屏广告',
-          matchTime: 10000,
-          actionMaximum: 1,
-          resetMatch: 'app',
-          priorityTime: 10000,
-          rules: [
+          "key": 1,
+          "name": "开屏广告",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "rules": [
             {
-              fastQuery: true,
-              matches: '[vid="tv_main_splash_skip" || vid="tv_skip"][visibleToUser=true]',
-              exampleUrls: 'https://e.gkd.li/9a9b71b2-0c52-4623-b53b-6dd07d0cbe7c',
-              snapshotUrls: [
-                'https://i.gkd.li/i/17580273',
-                'https://i.gkd.li/i/17656103',
-              ],
-            },
+              "key": 0,
+              "matches": "TextView[text*=\"跳过\"][text.length<8][clickable=true]",
+              "snapshotUrls": "https://i.gkd.li/i/28997249",
+              "excludeSnapshotUrls": "https://i.gkd.li/i/17827264"
+            }
           ],
-          order: -10,
-        },
-      ],
+          "order": -10
+        }
+      ]
     },
     {
-      id: 'com.xingin.xhs',
-      name: '小红书',
-      groups: [
+      "id": "com.xunmeng.pinduoduo",
+      "name": "拼多多",
+      "groups": [
         {
-          key: 0,
-          name: '开屏广告',
-          fastQuery: true,
-          matchTime: 10000,
-          actionMaximum: 1,
-          resetMatch: 'app',
-          actionMaximumKey: 0,
-          priorityTime: 10000,
-          rules: [
+          "key": 1,
+          "name": "开屏广告",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "priorityTime": 10000,
+          "rules": [
             {
-              key: 0,
-              excludeActivityIds: [
-                'com.xingin.alioth.search.GlobalSearchActivity',
-                'com.xingin.growth.ob.FloatingObPageActivity',
-                'com.xingin.matrix.notedetail.NoteDetailActivity',
-                'com.xingin.matrix.detail.activity.DetailFeedActivity',
-              ],
-              excludeMatches: '[text="首页" || text="选择兴趣推荐更精准" || text="相关搜索"][visibleToUser=true]',
-              matches: '[text*="跳过" || text^="Skip Ad"][text.length<10][!(vid="tv_user_name")][visibleToUser=true]',
-              exampleUrls: 'https://e.gkd.li/9733ada7-4961-4a9f-b48d-3398ecd05508',
-              snapshotUrls: [
-                'https://i.gkd.li/i/17452158',
-                'https://i.gkd.li/i/22951606',
-              ],
-              excludeSnapshotUrls: [
-                'https://i.gkd.li/i/19035037',
-                'https://i.gkd.li/i/20585457',
-                'https://i.gkd.li/i/21937254',
-                'https://i.gkd.li/i/28885475',
-              ],
-            },
-            {
-              key: 1,
-              matches: '[vid="splash_count_down_view"]',
-              exampleUrls: 'https://e.gkd.li/6ed22307-ce1d-479e-8a8d-a6fe4ffa614c',
-              snapshotUrls: [
-                'https://i.gkd.li/i/17109105',
-                'https://i.gkd.li/i/17108010',
-              ],
-            },
+              "fastQuery": true,
+              "excludeActivityIds": ".activity.NewPageActivity",
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "snapshotUrls": "https://i.gkd.li/i/25691473",
+              "excludeSnapshotUrls": "https://i.gkd.li/i/25691480"
+            }
           ],
-          order: -10,
-        },
-      ],
+          "order": -10
+        }
+      ]
     },
     {
-      id: 'com.eg.android.AlipayGphone',
-      name: '支付宝',
-      groups: [
+      "id": "com.taobao.taobao",
+      "name": "淘宝",
+      "groups": [
         {
-          key: 0,
-          name: '开屏广告-小程序开屏广告',
-          desc: '①点击[跳过] ②坐标点击[关闭]',
-          fastQuery: true,
-          matchTime: 10000,
-          actionMaximum: 1,
-          resetMatch: 'match',
-          priorityTime: 10000,
-          activityIds: 'com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$',
-          rules: [
+          "key": 1,
+          "name": "开屏广告",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "priorityTime": 10000,
+          "rules": [
             {
-              key: 1,
-              name: '①点击[跳过]',
-              matches: '@View[id=null][text=null][childCount=0][visibleToUser=true] < ViewGroup[id=null][text=null][childCount=1][index=parent.childCount.minus(1)] <(5+n) ViewGroup <2 ViewGroup < ViewGroup < LinearLayout < RelativeLayout <(1,2) [id="android:id/content"]',
-              exampleUrls: 'https://e.gkd.li/a243e31f-f1b5-4689-8d1a-c53250be651e',
-              snapshotUrls: [
-                'https://i.gkd.li/i/17141999',
-                'https://i.gkd.li/i/28130319',
-                'https://i.gkd.li/i/34788907',
+              "matches": "@[vid*=\"close\"] > [text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/17576743",
+                "https://i.gkd.li/i/17578451"
+              ]
+            }
+          ],
+          "order": -10
+        }
+      ]
+    },
+    {
+      "id": "com.MobileTicket",
+      "name": "铁路12306",
+      "groups": [
+        {
+          "key": 1,
+          "name": "开屏广告",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "priorityTime": 10000,
+          "rules": [
+            {
+              "fastQuery": true,
+              "matches": "[vid=\"tv_main_splash_skip\" || vid=\"tv_skip\"][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/9a9b71b2-0c52-4623-b53b-6dd07d0cbe7c",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/17580273",
+                "https://i.gkd.li/i/17656103"
+              ]
+            }
+          ],
+          "order": -10
+        }
+      ]
+    },
+    {
+      "id": "com.tencent.mm",
+      "name": "微信",
+      "groups": [
+        {
+          "key": 1,
+          "name": "开屏广告-微信小程序",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "forcedTime": 10000,
+          "priorityTime": 10000,
+          "activityIds": [
+            ".plugin.appbrand.ui.AppBrandUI",
+            ".plugin.appbrand.launching.AppBrandLaunchProxyUI",
+            ".plugin.appbrand.ui.AppBrandPluginUI"
+          ],
+          "rules": [
+            {
+              "key": 0,
+              "actionDelay": 800,
+              "matches": [
+                "[text=\"广告\" || text=\"廣告\"][visibleToUser=true]",
+                "[text=\"跳过\" || text=\"跳過\"][visibleToUser=true]"
               ],
+              "snapshotUrls": [
+                "https://i.gkd.li/i/12785183",
+                "https://i.gkd.li/i/13306883",
+                "https://i.gkd.li/i/13407275",
+                "https://i.gkd.li/i/15108441",
+                "https://i.gkd.li/i/32969391"
+              ]
             },
             {
-              key: 2,
-              name: '②坐标点击[关闭]',
-              position: {
-                left: 'width * 0.2490',
-                top: 'width * 0.0435',
+              "key": 1,
+              "matchRoot": true,
+              "actionCd": 500,
+              "matches": "@TextView[text*=\"跳过\"][text.length<10][height<150] <<(25-n) FrameLayout[childCount=2] <(1,2) * < [id=\"android:id/content\"]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/26677309",
+                "https://i.gkd.li/i/26747393"
+              ]
+            }
+          ],
+          "order": -10
+        }
+      ]
+    },
+    {
+      "id": "com.xingin.xhs",
+      "name": "小红书",
+      "groups": [
+        {
+          "key": 1,
+          "name": "开屏广告",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "actionMaximumKey": 0,
+          "priorityTime": 10000,
+          "rules": [
+            {
+              "key": 0,
+              "excludeActivityIds": [
+                "com.xingin.alioth.search.GlobalSearchActivity",
+                "com.xingin.growth.ob.FloatingObPageActivity",
+                "com.xingin.matrix.notedetail.NoteDetailActivity",
+                "com.xingin.matrix.detail.activity.DetailFeedActivity"
+              ],
+              "excludeMatches": "[text=\"首页\" || text=\"选择兴趣推荐更精准\" || text=\"相关搜索\"][visibleToUser=true]",
+              "matches": "[text*=\"跳过\" || text^=\"Skip Ad\"][text.length<10][!(vid=\"tv_user_name\")][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/9733ada7-4961-4a9f-b48d-3398ecd05508",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/17452158",
+                "https://i.gkd.li/i/22951606"
+              ],
+              "excludeSnapshotUrls": [
+                "https://i.gkd.li/i/19035037",
+                "https://i.gkd.li/i/20585457",
+                "https://i.gkd.li/i/21937254",
+                "https://i.gkd.li/i/28885475"
+              ]
+            },
+            {
+              "key": 1,
+              "matches": "[vid=\"splash_count_down_view\"]",
+              "exampleUrls": "https://e.gkd.li/6ed22307-ce1d-479e-8a8d-a6fe4ffa614c",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/17109105",
+                "https://i.gkd.li/i/17108010"
+              ]
+            }
+          ],
+          "order": -10
+        }
+      ]
+    },
+    {
+      "id": "com.eg.android.AlipayGphone",
+      "name": "支付宝",
+      "groups": [
+        {
+          "key": 1,
+          "name": "开屏广告-小程序开屏广告",
+          "desc": "①点击[跳过] ②坐标点击[关闭]",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "match",
+          "priorityTime": 10000,
+          "activityIds": "com.alipay.mobile.nebulax.xriver.activity.XRiverActivity$",
+          "rules": [
+            {
+              "key": 1,
+              "name": "①点击[跳过]",
+              "matches": "@View[id=null][text=null][childCount=0][visibleToUser=true] < ViewGroup[id=null][text=null][childCount=1][index=parent.childCount.minus(1)] <(5+n) ViewGroup <2 ViewGroup < ViewGroup < LinearLayout < RelativeLayout <(1,2) [id=\"android:id/content\"]",
+              "exampleUrls": "https://e.gkd.li/a243e31f-f1b5-4689-8d1a-c53250be651e",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/17141999",
+                "https://i.gkd.li/i/28130319",
+                "https://i.gkd.li/i/34788907"
+              ]
+            },
+            {
+              "key": 2,
+              "name": "②坐标点击[关闭]",
+              "position": {
+                "left": "width * 0.2490",
+                "top": "width * 0.0435"
               },
-              matches: 'View[width=getPrev(5).width] - @ViewGroup[childCount=1][height<150][getChild(0).name$=".View"][visibleToUser=true] < [childCount>3] < ViewGroup < LinearLayout < RelativeLayout <2 [id="android:id/content"][childCount=2]',
-              snapshotUrls: [
-                'https://i.gkd.li/i/28133622',
-                'https://i.gkd.li/i/28337298',
-              ],
-            },
+              "matches": "View[width=getPrev(5).width] - @ViewGroup[childCount=1][height<150][getChild(0).name$=\".View\"][visibleToUser=true] < [childCount>3] < ViewGroup < LinearLayout < RelativeLayout <2 [id=\"android:id/content\"][childCount=2]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/28133622",
+                "https://i.gkd.li/i/28337298"
+              ]
+            }
           ],
-          order: -10,
-        },
-      ],
+          "order": -10
+        }
+      ]
     },
     {
-      id: 'com.chinamworld.main',
-      name: '中国建设银行',
-      groups: [
+      "id": "com.yipiao",
+      "name": "智行火车票",
+      "groups": [
         {
-          key: 0,
-          name: '开屏广告',
-          matchTime: 10000,
-          actionMaximum: 1,
-          resetMatch: 'app',
-          priorityTime: 10000,
-          rules: [
+          "key": 1,
+          "name": "开屏广告-点跳过",
+          "desc": "开屏页右下角「跳过 n」倒计时按钮",
+          "fastQuery": true,
+          "matchTime": 20000,
+          "actionMaximum": 1,
+          "resetMatch": "activity",
+          "rules": [
             {
-              fastQuery: true,
-              matches: [
-                '[vid="ll_load"][visibleToUser=true]',
-                '[vid="skip"][visibleToUser=true]',
-              ],
-              exampleUrls: 'https://e.gkd.li/69567942-f5a1-40f0-b4b6-7f8bf2348052',
-              snapshotUrls: 'https://i.gkd.li/i/20649289',
-            },
-          ],
-          order: -10,
+              "key": 0,
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "action": "clickCenter"
+            }
+          ]
         },
-      ],
+        {
+          "key": 2,
+          "name": "开屏广告",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "actionMaximumKey": 0,
+          "priorityTime": 10000,
+          "rules": [
+            {
+              "key": 0,
+              "fastQuery": true,
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/4bae84e9-357a-4cc9-a38b-c6949f5753cd",
+              "snapshotUrls": "https://i.gkd.li/i/20903066"
+            },
+            {
+              "key": 1,
+              "position": {
+                "left": "width * 0.8759",
+                "top": "width * 2.0519"
+              },
+              "excludeMatches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
+              "matches": "[desc=\"广告素材\"][visibleToUser=true]",
+              "exampleUrls": "https://e.gkd.li/375bf789-95f6-4646-b433-3d3b25dda58a",
+              "snapshotUrls": "https://i.gkd.li/i/16896514",
+              "excludeSnapshotUrls": "https://i.gkd.li/i/20903066"
+            }
+          ],
+          "order": -10
+        }
+      ]
     },
     {
-      id: 'com.tencent.mobileqq',
-      name: 'QQ',
-      groups: [
+      "id": "com.chinamworld.main",
+      "name": "中国建设银行",
+      "groups": [
         {
-          key: 0,
-          name: '开屏广告',
-          fastQuery: true,
-          matchTime: 10000,
-          actionMaximum: 1,
-          scopeKeys: [
-            13,
-          ],
-          actionMaximumKey: 0,
-          resetMatch: 'app',
-          priorityTime: 10000,
-          rules: [
+          "key": 1,
+          "name": "开屏广告",
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "resetMatch": "app",
+          "priorityTime": 10000,
+          "rules": [
             {
-              excludeActivityIds: [
-                '.activity.ChatActivity',
-                '.search.activity.UniteSearchActivity',
+              "fastQuery": true,
+              "matches": [
+                "[vid=\"ll_load\"][visibleToUser=true]",
+                "[vid=\"skip\"][visibleToUser=true]"
               ],
-              excludeMatches: '[vid="root"]',
-              matches: 'TextView[text^="跳过"][text.length<=10][!(vid="title")]',
-              snapshotUrls: [
-                'https://i.gkd.li/i/13093155',
-                'https://i.gkd.li/i/13207731',
-              ],
-              excludeSnapshotUrls: [
-                'https://i.gkd.li/i/13217807',
-                'https://i.gkd.li/i/13856647',
-                'https://i.gkd.li/i/13868177',
-                'https://i.gkd.li/i/14341023',
-                'https://i.gkd.li/i/15334565',
-              ],
-            },
+              "exampleUrls": "https://e.gkd.li/69567942-f5a1-40f0-b4b6-7f8bf2348052",
+              "snapshotUrls": "https://i.gkd.li/i/20649289"
+            }
           ],
-          order: -10,
-        },
-        {
-          key: 1,
-          name: '开屏广告-QQ小程序开屏广告',
-          desc: '点击右下角跳过',
-          fastQuery: true,
-          actionMaximum: 1,
-          priorityTime: 10000,
-          rules: [
-            {
-              key: 0,
-              activityIds: [
-                '.mini.appbrand.ui.AppBrandUI',
-                '.activity.miniaio.MiniChatActivity',
-              ],
-              matches: [
-                '[text="广告"][visibleToUser=true]',
-                '[text="跳过"][visibleToUser=true]',
-              ],
-              snapshotUrls: [
-                'https://i.gkd.li/i/12877215',
-                'https://i.gkd.li/i/12919195',
-                'https://i.gkd.li/i/15130235',
-              ],
-            },
-          ],
-          order: -10,
-        },
-      ],
+          "order": -10
+        }
+      ]
     },
     {
-      id: 'com.tencent.androidqqmail',
-      name: 'QQ邮箱',
-      groups: [
+      "id": "com.tencent.androidqqmail",
+      "name": "QQ邮箱",
+      "groups": [
         {
-          key: 0,
-          name: '开屏广告',
-          fastQuery: true,
-          matchTime: 10000,
-          actionMaximum: 1,
-          actionMaximumKey: 0,
-          resetMatch: 'app',
-          priorityTime: 10000,
-          rules: [
+          "key": 1,
+          "name": "开屏广告",
+          "fastQuery": true,
+          "matchTime": 10000,
+          "actionMaximum": 1,
+          "actionMaximumKey": 0,
+          "resetMatch": "app",
+          "priorityTime": 10000,
+          "rules": [
             {
-              key: 0,
-              matches: '[text*="跳过"][text.length<10][width<500 && height<300][visibleToUser=true]',
+              "key": 0,
+              "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]"
             },
             {
-              key: 1,
-              matches: '@[name$="View" || name$="LinearLayout"][clickable=true][childCount<3][width<300 && height<200] -(1,2) [text^="互动广告" || text="广告"][visibleToUser=true]',
+              "key": 1,
+              "matches": "@[name$=\"View\" || name$=\"LinearLayout\"][clickable=true][childCount<3][width<300 && height<200] -(1,2) [text^=\"互动广告\" || text=\"广告\"][visibleToUser=true]"
             },
             {
-              key: 2,
-              matches: '@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$="TextView") || (childCount=3 && getChild(2).name$="TextView")] >(n+6) [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭"][visibleToUser=true]',
+              "key": 2,
+              "matches": "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$=\"TextView\") || (childCount=3 && getChild(2).name$=\"TextView\")] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\"][visibleToUser=true]"
             },
             {
-              key: 3,
-              matches: '@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount=5][parent.desc="virtualNode"] >4 [text*="第三方应用" || text*="扭动手机" || text*="点击或上滑" || text*="省钱好物" || text*="扭一扭" || text="向上滑动"][visibleToUser=true]',
+              "key": 3,
+              "matches": "@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount=5][parent.desc=\"virtualNode\"] >4 [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text=\"向上滑动\"][visibleToUser=true]"
             },
             {
-              key: 4,
-              matches: '[id="android:id/content"][height=prev.height] ImageView[index=0] + @ImageView[clickable=true][width<300 && height<150] + FrameLayout > [text="立即投递"]',
-              snapshotUrls: 'https://i.gkd.li/i/35847766',
-            },
+              "key": 4,
+              "matches": "[id=\"android:id/content\"][height=prev.height] ImageView[index=0] + @ImageView[clickable=true][width<300 && height<150] + FrameLayout > [text=\"立即投递\"]",
+              "snapshotUrls": "https://i.gkd.li/i/35847766"
+            }
           ],
-          order: -10,
-        },
-      ],
-    },
-  ],
+          "order": -10
+        }
+      ]
+    }
+  ]
 }
